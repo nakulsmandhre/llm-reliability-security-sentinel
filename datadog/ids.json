@@ -1,0 +1,17 @@
+{
+  "case_project_id": "3c1adea0-05d0-4f41-a406-175b3ac5499c",
+  "dashboard_id": "35x-qis-zfj",
+  "monitor_ids": {
+    "LLM Sentinel - Error rate > 10%": 17221609,
+    "LLM Sentinel - Latency p95 > 3s": 17221522,
+    "LLM Sentinel - PII leakage detected": 17221612,
+    "LLM Sentinel - Prompt injection attempts": 17221611,
+    "LLM Sentinel - Token spike avg > 2500": 17221610
+  },
+  "slo_ids": {
+    "LLM Latency SLO": "aa1a3dee48eb53379128c8713b9d908d",
+    "LLM Reliability SLO": "99d9bca4f5d85edaa79736f9a27e9c48"
+  },
+  "webhook_id": "llm-sentinel",
+  "webhook_name": "llm-sentinel"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "data": {
+      "created_at": 1766438572,
+      "creator": {
+        "email": "mandhrenakul8797@gmail.com",
+        "handle": "mandhrenakul8797@gmail.com",
+        "name": "Nakul Mandhre"
+      },
+      "description": "Latency p95 <= 3s",
+      "id": "aa1a3dee48eb53379128c8713b9d908d",
+      "modified_at": 1766455286,
+      "monitor_ids": [
+        17221522
+      ],
+      "monitor_tags": [],
+      "name": "LLM Latency SLO",
+      "tags": [
+        "env:dev",
+        "service:llm-sentinel"
+      ],
+      "target_threshold": 99.0,
+      "thresholds": [
+        {
+          "target": 99.0,
+          "target_display": "99.",
+          "timeframe": "7d"
+        },
+        {
+          "target": 99.0,
+          "target_display": "99.",
+          "timeframe": "30d"
+        }
+      ],
+      "timeframe": "7d",
+      "type": "monitor",
+      "type_id": 0.0
+    },
+    "error": null
+  },
+  {
+    "data": {
+      "created_at": 1766438639,
+      "creator": {
+        "email": "mandhrenakul8797@gmail.com",
+        "handle": "mandhrenakul8797@gmail.com",
+        "name": "Nakul Mandhre"
+      },
+      "description": "Error rate <= 10%",
+      "id": "99d9bca4f5d85edaa79736f9a27e9c48",
+      "modified_at": 1766455287,
+      "monitor_ids": [
+        17221609
+      ],
+      "monitor_tags": [],
+      "name": "LLM Reliability SLO",
+      "tags": [
+        "service:llm-sentinel",
+        "env:dev"
+      ],
+      "target_threshold": 99.0,
+      "thresholds": [
+        {
+          "target": 99.0,
+          "target_display": "99.",
+          "timeframe": "7d"
+        },
+        {
+          "target": 99.0,
+          "target_display": "99.",
+          "timeframe": "30d"
+        }
+      ],
+      "timeframe": "7d",
+      "type": "monitor",
+      "type_id": 0.0
+    },
+    "error": null
+  }
+]

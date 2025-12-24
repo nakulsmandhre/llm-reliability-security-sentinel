@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.env
+.runtime/
+# Keep Datadog export JSON committed for submission evidence.
+# (No secrets should be stored there; webhook token is set to a non-secret placeholder by default.)
+# datadog_exports/*.json
+
+# Local artifacts
+*.log
+
+# Ignore unrelated extracted dirs (safe)
+.chromium/
+.config/
+.ipython/
+.pki/
+share/
+skills/

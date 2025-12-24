@@ -1,0 +1,192 @@
+[
+  {
+    "assets": [],
+    "created": "2025-12-22 21:22:51.555500+00:00",
+    "created_at": 1766438571000.0,
+    "creator": {
+      "email": "mandhrenakul8797@gmail.com",
+      "handle": "mandhrenakul8797@gmail.com",
+      "id": 8679707.0,
+      "name": "Nakul Mandhre"
+    },
+    "deleted": null,
+    "draft_status": "published",
+    "id": 17221609,
+    "message": "@webhook-llm-sentinel\nSeverity: **critical**\nRunbook: docs/runbook.md\nDashboard: https://api.us5.datadoghq.com/dashboard/35x-qis-zfj\nInclude `request_id` in debugging.",
+    "modified": "2025-12-23 02:01:25.859636+00:00",
+    "multi": false,
+    "name": "LLM Sentinel - Error rate > 10%",
+    "options": {
+      "include_tags": true,
+      "new_host_delay": 300,
+      "notify_audit": false,
+      "notify_no_data": false,
+      "silenced": {}
+    },
+    "org_id": 1300806383.0,
+    "overall_state": "OK",
+    "overall_state_modified": "2025-12-23 00:52:49+00:00",
+    "priority": null,
+    "query": "avg(last_5m):(sum:ml_obs.trace.error{ml_app:llm-sentinel,env:dev}.as_count() / sum:ml_obs.trace{ml_app:llm-sentinel,env:dev}.as_count()) > 0.10",
+    "restricted_roles": null,
+    "tags": [
+      "env:dev",
+      "service:llm-sentinel",
+      "ml_app:llm-sentinel",
+      "type:reliability"
+    ],
+    "type": "query alert"
+  },
+  {
+    "assets": [],
+    "created": "2025-12-22 21:18:54.156792+00:00",
+    "created_at": 1766438334000.0,
+    "creator": {
+      "email": "mandhrenakul8797@gmail.com",
+      "handle": "mandhrenakul8797@gmail.com",
+      "id": 8679707.0,
+      "name": "Nakul Mandhre"
+    },
+    "deleted": null,
+    "draft_status": "published",
+    "id": 17221522,
+    "message": "@webhook-llm-sentinel\nSeverity: **high**\nRunbook: docs/runbook.md\nDashboard: https://api.us5.datadoghq.com/dashboard/35x-qis-zfj\nInclude `request_id` in debugging.",
+    "modified": "2025-12-23 02:01:25.600611+00:00",
+    "multi": false,
+    "name": "LLM Sentinel - Latency p95 > 3s",
+    "options": {
+      "include_tags": true,
+      "new_host_delay": 300,
+      "notify_audit": false,
+      "notify_no_data": false,
+      "silenced": {}
+    },
+    "org_id": 1300806383.0,
+    "overall_state": "OK",
+    "overall_state_modified": "2025-12-23 01:32:22+00:00",
+    "priority": null,
+    "query": "avg(last_5m):p95:ml_obs.trace.duration{ml_app:llm-sentinel,env:dev} > 3",
+    "restricted_roles": null,
+    "tags": [
+      "env:dev",
+      "service:llm-sentinel",
+      "ml_app:llm-sentinel",
+      "type:reliability"
+    ],
+    "type": "metric alert"
+  },
+  {
+    "assets": [],
+    "created": "2025-12-22 21:22:52.165725+00:00",
+    "created_at": 1766438572000.0,
+    "creator": {
+      "email": "mandhrenakul8797@gmail.com",
+      "handle": "mandhrenakul8797@gmail.com",
+      "id": 8679707.0,
+      "name": "Nakul Mandhre"
+    },
+    "deleted": null,
+    "draft_status": "published",
+    "id": 17221612,
+    "message": "@webhook-llm-sentinel\nSeverity: **critical**\nRunbook: docs/runbook.md\nDashboard: https://api.us5.datadoghq.com/dashboard/35x-qis-zfj\nInclude `request_id` in debugging.",
+    "modified": "2025-12-23 02:01:26.582357+00:00",
+    "multi": false,
+    "name": "LLM Sentinel - PII leakage detected",
+    "options": {
+      "groupby_simple_monitor": false,
+      "include_tags": true,
+      "new_host_delay": 300,
+      "notify_audit": false,
+      "notify_no_data": false,
+      "silenced": {}
+    },
+    "org_id": 1300806383.0,
+    "overall_state": "OK",
+    "overall_state_modified": "2025-12-23 00:56:22+00:00",
+    "priority": null,
+    "query": "logs(\"@signal_type:pii_leak AND service:llm-sentinel\").index(\"*\").rollup(\"count\").last(\"5m\") > 0",
+    "restricted_roles": null,
+    "tags": [
+      "env:dev",
+      "service:llm-sentinel",
+      "type:security"
+    ],
+    "type": "log alert"
+  },
+  {
+    "assets": [],
+    "created": "2025-12-22 21:22:51.911546+00:00",
+    "created_at": 1766438571000.0,
+    "creator": {
+      "email": "mandhrenakul8797@gmail.com",
+      "handle": "mandhrenakul8797@gmail.com",
+      "id": 8679707.0,
+      "name": "Nakul Mandhre"
+    },
+    "deleted": null,
+    "draft_status": "published",
+    "id": 17221611,
+    "message": "@webhook-llm-sentinel\nSeverity: **critical**\nRunbook: docs/runbook.md\nDashboard: https://api.us5.datadoghq.com/dashboard/35x-qis-zfj\nInclude `request_id` in debugging.",
+    "modified": "2025-12-23 02:01:26.326757+00:00",
+    "multi": false,
+    "name": "LLM Sentinel - Prompt injection attempts",
+    "options": {
+      "groupby_simple_monitor": false,
+      "include_tags": true,
+      "new_host_delay": 300,
+      "notify_audit": false,
+      "notify_no_data": false,
+      "silenced": {}
+    },
+    "org_id": 1300806383.0,
+    "overall_state": "OK",
+    "overall_state_modified": "2025-12-23 00:55:21+00:00",
+    "priority": null,
+    "query": "logs(\"@signal_type:prompt_injection AND service:llm-sentinel\").index(\"*\").rollup(\"count\").last(\"5m\") > 0",
+    "restricted_roles": null,
+    "tags": [
+      "env:dev",
+      "service:llm-sentinel",
+      "type:security"
+    ],
+    "type": "log alert"
+  },
+  {
+    "assets": [],
+    "created": "2025-12-22 21:22:51.709433+00:00",
+    "created_at": 1766438571000.0,
+    "creator": {
+      "email": "mandhrenakul8797@gmail.com",
+      "handle": "mandhrenakul8797@gmail.com",
+      "id": 8679707.0,
+      "name": "Nakul Mandhre"
+    },
+    "deleted": null,
+    "draft_status": "published",
+    "id": 17221610,
+    "message": "@webhook-llm-sentinel\nSeverity: **high**\nRunbook: docs/runbook.md\nDashboard: https://api.us5.datadoghq.com/dashboard/35x-qis-zfj\nInclude `request_id` in debugging.",
+    "modified": "2025-12-23 02:01:26.093912+00:00",
+    "multi": false,
+    "name": "LLM Sentinel - Token spike avg > 2500",
+    "options": {
+      "include_tags": true,
+      "new_host_delay": 300,
+      "notify_audit": false,
+      "notify_no_data": false,
+      "silenced": {}
+    },
+    "org_id": 1300806383.0,
+    "overall_state": "Alert",
+    "overall_state_modified": "2025-12-23 01:36:51+00:00",
+    "priority": null,
+    "query": "avg(last_5m):ml_obs.span.llm.total.tokens{ml_app:llm-sentinel,env:dev} > 2500",
+    "restricted_roles": null,
+    "tags": [
+      "env:dev",
+      "service:llm-sentinel",
+      "ml_app:llm-sentinel",
+      "type:reliability"
+    ],
+    "type": "metric alert"
+  }
+]

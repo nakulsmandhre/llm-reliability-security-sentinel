@@ -1,0 +1,171 @@
+{
+  "author_handle": "mandhrenakul8797@gmail.com",
+  "author_name": "Nakul Mandhre",
+  "created_at": "2025-12-22 21:17:15.366954+00:00",
+  "description": null,
+  "id": "35x-qis-zfj",
+  "layout_type": "ordered",
+  "modified_at": "2025-12-23 02:01:27.639761+00:00",
+  "notify_list": null,
+  "restricted_roles": [],
+  "template_variables": null,
+  "title": "LLM Reliability & Security Sentinel",
+  "url": "/dashboard/35x-qis-zfj/llm-reliability--security-sentinel",
+  "widgets": [
+    {
+      "definition": {
+        "legend_layout": "auto",
+        "requests": [
+          {
+            "queries": [
+              {
+                "data_source": "metrics",
+                "name": "query1",
+                "query": "p95:ml_obs.trace.duration{ml_app:llm-sentinel,env:dev}"
+              }
+            ],
+            "response_format": "timeseries"
+          }
+        ],
+        "show_legend": true,
+        "title": "p95 LLM trace duration (s)",
+        "type": "timeseries"
+      },
+      "id": 4476619870528561
+    },
+    {
+      "definition": {
+        "legend_layout": "auto",
+        "requests": [
+          {
+            "formulas": [
+              {
+                "formula": "query1 / query2"
+              }
+            ],
+            "queries": [
+              {
+                "data_source": "metrics",
+                "name": "query1",
+                "query": "sum:ml_obs.trace.error{ml_app:llm-sentinel,env:dev}.as_count()"
+              },
+              {
+                "data_source": "metrics",
+                "name": "query2",
+                "query": "sum:ml_obs.trace{ml_app:llm-sentinel,env:dev}.as_count()"
+              }
+            ],
+            "response_format": "timeseries"
+          }
+        ],
+        "show_legend": true,
+        "title": "Error rate (ml_obs.trace.error / ml_obs.trace)",
+        "type": "timeseries"
+      },
+      "id": 7504723652941268
+    },
+    {
+      "definition": {
+        "legend_layout": "auto",
+        "requests": [
+          {
+            "queries": [
+              {
+                "data_source": "metrics",
+                "name": "query1",
+                "query": "avg:ml_obs.span.llm.total.tokens{ml_app:llm-sentinel,env:dev}"
+              }
+            ],
+            "response_format": "timeseries"
+          }
+        ],
+        "show_legend": true,
+        "title": "Total tokens",
+        "type": "timeseries"
+      },
+      "id": 2716506167395332
+    },
+    {
+      "definition": {
+        "legend_layout": "auto",
+        "requests": [
+          {
+            "queries": [
+              {
+                "data_source": "metrics",
+                "name": "query1",
+                "query": "avg:ml_obs.span.llm.estimated_cost{ml_app:llm-sentinel,env:dev}"
+              }
+            ],
+            "response_format": "timeseries"
+          },
+          {
+            "queries": [
+              {
+                "data_source": "metrics",
+                "name": "query1",
+                "query": "avg:sentinel.llm.estimated_cost_usd{env:dev}"
+              }
+            ],
+            "response_format": "timeseries"
+          }
+        ],
+        "show_legend": true,
+        "title": "Estimated cost (fallback metric shown)",
+        "type": "timeseries"
+      },
+      "id": 8640198659952936
+    },
+    {
+      "definition": {
+        "query": "service:llm-sentinel (@signal_type:prompt_injection OR @signal_type:pii_leak)",
+        "title": "Security signals",
+        "type": "log_stream"
+      },
+      "id": 7338009382389168
+    },
+    {
+      "definition": {
+        "background_color": "white",
+        "content": "Action items (Cases):\n- Search: `source:llm-sentinel`\n- Cases home: https://app.us5.datadoghq.com/cases\n- Monitors: https://app.us5.datadoghq.com/monitors/manage (filter `service:llm-sentinel`)\n\nTip: use `request_id` from API responses to pivot into logs/traces.",
+        "font_size": "14",
+        "show_tick": false,
+        "text_align": "left",
+        "tick_pos": "50%",
+        "type": "note",
+        "vertical_align": "top"
+      },
+      "id": 7180873277176083
+    },
+    {
+      "definition": {
+        "show_error_budget": true,
+        "slo_id": "aa1a3dee48eb53379128c8713b9d908d",
+        "time_windows": [
+          "7d",
+          "30d"
+        ],
+        "title": "LLM Latency SLO",
+        "type": "slo",
+        "view_mode": "overall",
+        "view_type": "detail"
+      },
+      "id": 271672122661167
+    },
+    {
+      "definition": {
+        "show_error_budget": true,
+        "slo_id": "99d9bca4f5d85edaa79736f9a27e9c48",
+        "time_windows": [
+          "7d",
+          "30d"
+        ],
+        "title": "LLM Reliability SLO",
+        "type": "slo",
+        "view_mode": "overall",
+        "view_type": "detail"
+      },
+      "id": 6724427900730762
+    }
+  ]
+}

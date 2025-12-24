@@ -1,0 +1,26 @@
+{
+  "data": {
+    "attributes": {
+      "key": "SENT",
+      "name": "Sentinel Security",
+      "restricted": false,
+      "settings": {
+        "notification": {
+          "destinations": [
+            1
+          ],
+          "enabled": true,
+          "notify_on_case_assignment": true,
+          "notify_on_case_closed": true,
+          "notify_on_case_comment": true,
+          "notify_on_case_comment_mention": true,
+          "notify_on_case_priority_change": true,
+          "notify_on_case_status_change": true,
+          "notify_on_case_unassignment": true
+        }
+      }
+    },
+    "id": "3c1adea0-05d0-4f41-a406-175b3ac5499c",
+    "type": "project"
+  }
+}
