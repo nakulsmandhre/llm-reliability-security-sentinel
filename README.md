@@ -17,6 +17,13 @@ Open:
 - `http://localhost:8080/`
 - `http://localhost:8080/healthz`
 
+## Try It Out
+
+- Demo (Cloud Run): `https://llm-sentinel-dlzye4vzqq-uc.a.run.app/`
+- Health (public): `http://34.160.242.170/healthz`
+- Datadog dashboard: `https://app.us5.datadoghq.com/dashboard/35x-qis-zfj`
+- Source repo: `https://github.com/nakulsmandhre/llm-reliability-security-sentinel`
+
 ## Cloud Run Deploy
 
 Prereq:
